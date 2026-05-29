@@ -49,8 +49,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         await FirestoreService().addToCart(userId, cartItem);
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: const Text('Added to cart!'),
+            const SnackBar(
+              content: Text('Added to cart!'),
               backgroundColor: AppColors.success,
             ),
           );
@@ -95,9 +95,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
             decoration: const BoxDecoration(
                 color: Colors.white,
                 shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(color: Colors.black12, blurRadius: 4)
-                ]),
+                boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 4)]),
             child: const Icon(Icons.arrow_back_ios_new,
                 color: AppColors.textDark, size: 18),
           ),
@@ -105,7 +103,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         actions: [
           StreamBuilder<bool>(
             stream: FirebaseAuth.instance.currentUser != null
-                ? FirestoreService().isFavorite(FirebaseAuth.instance.currentUser!.uid, p.id.toString())
+                ? FirestoreService().isFavorite(
+                    FirebaseAuth.instance.currentUser!.uid, p.id.toString())
                 : Stream.value(false),
             builder: (context, snapshot) {
               final isFav = snapshot.data ?? false;
@@ -114,7 +113,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   final user = FirebaseAuth.instance.currentUser;
                   if (user == null) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Please log in to save favorites')),
+                      const SnackBar(
+                          content: Text('Please log in to save favorites')),
                     );
                     return;
                   }
@@ -305,7 +305,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   const SizedBox(height: AppSpacing.xl),
                   const Text('Description', style: AppTextStyles.heading3),
                   const SizedBox(height: AppSpacing.sm),
-                  Text(p.description, style: AppTextStyles.bodyGrey.copyWith(height: 1.5)),
+                  Text(p.description,
+                      style: AppTextStyles.bodyGrey.copyWith(height: 1.5)),
                   const SizedBox(height: AppSpacing.xl),
                 ],
               ),
@@ -342,7 +343,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         fit: BoxFit.cover,
         errorBuilder: (_, __, ___) => Container(
           color: AppColors.border,
-          child: Icon(Icons.image_not_supported, size: size, color: AppColors.textGrey),
+          child: Icon(Icons.image_not_supported,
+              size: size, color: AppColors.textGrey),
         ),
       );
     }
@@ -351,7 +353,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
       fit: BoxFit.cover,
       errorBuilder: (_, __, ___) => Container(
         color: AppColors.border,
-        child: Icon(Icons.image_not_supported, size: size, color: AppColors.textGrey),
+        child: Icon(Icons.image_not_supported,
+            size: size, color: AppColors.textGrey),
       ),
     );
   }
