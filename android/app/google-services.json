@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "648189738330",
+    "project_id": "jhstyle-a7899",
+    "storage_bucket": "jhstyle-a7899.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:648189738330:android:7018c78ffacbbff7f84763",
+        "android_client_info": {
+          "package_name": "com.example.moda_verse"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "648189738330-ahl2orc0s190jv24vq51f506hju0dcin.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyALY2_pV0mgIyK8x4cZI79ItkRAyPeFNmc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "648189738330-ahl2orc0s190jv24vq51f506hju0dcin.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "648189738330-s7e67r9o5n35vrq1lvnlcoq2ttv4h9dn.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.fashionStore"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
